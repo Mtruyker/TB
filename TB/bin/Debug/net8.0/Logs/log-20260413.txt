@@ -1,0 +1,5 @@
+2026-04-13 19:43:04.898 +04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-04-13 19:43:49.169 +04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-04-13 19:43:51.620 +04:00 [INF] Начато заполнение базы начальными данными.
+2026-04-13 19:43:53.736 +04:00 [INF] Начальные данные успешно добавлены.
+2026-04-13 20:01:41.705 +04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.

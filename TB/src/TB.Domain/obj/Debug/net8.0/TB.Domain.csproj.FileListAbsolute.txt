@@ -1,0 +1,11 @@
+G:\RiderProjects\TB\TB\src\TB.Domain\bin\Debug\net8.0\TB.Domain.deps.json
+G:\RiderProjects\TB\TB\src\TB.Domain\bin\Debug\net8.0\TB.Domain.dll
+G:\RiderProjects\TB\TB\src\TB.Domain\bin\Debug\net8.0\TB.Domain.pdb
+G:\RiderProjects\TB\TB\src\TB.Domain\obj\Debug\net8.0\TB.Domain.GeneratedMSBuildEditorConfig.editorconfig
+G:\RiderProjects\TB\TB\src\TB.Domain\obj\Debug\net8.0\TB.Domain.AssemblyInfoInputs.cache
+G:\RiderProjects\TB\TB\src\TB.Domain\obj\Debug\net8.0\TB.Domain.AssemblyInfo.cs
+G:\RiderProjects\TB\TB\src\TB.Domain\obj\Debug\net8.0\TB.Domain.csproj.CoreCompileInputs.cache
+G:\RiderProjects\TB\TB\src\TB.Domain\obj\Debug\net8.0\TB.Domain.dll
+G:\RiderProjects\TB\TB\src\TB.Domain\obj\Debug\net8.0\refint\TB.Domain.dll
+G:\RiderProjects\TB\TB\src\TB.Domain\obj\Debug\net8.0\TB.Domain.pdb
+G:\RiderProjects\TB\TB\src\TB.Domain\obj\Debug\net8.0\ref\TB.Domain.dll

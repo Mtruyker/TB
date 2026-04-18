@@ -1,0 +1,1 @@
+2026-04-15 18:43:54.752 +04:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.

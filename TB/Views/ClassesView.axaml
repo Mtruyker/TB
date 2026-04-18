@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TB.ViewModels"
+             x:Class="TB.Views.ClassesView"
+             x:DataType="vm:ClassesViewModel">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12" Margin="8">
+    <WrapPanel>
+      <TextBox Width="260" Watermark="Поиск по классам" Text="{Binding SearchText}" Margin="0,0,8,8" />
+      <Button Content="Найти" Command="{Binding RefreshCommand}" Margin="0,0,8,8" />
+      <Button Content="Добавить" Command="{Binding CreateCommand}" IsEnabled="{Binding CanEdit}" Margin="0,0,8,8" />
+      <Button Content="Открыть" Command="{Binding OpenCommand}" Margin="0,0,8,8" />
+      <Button Content="Удалить" Command="{Binding DeleteCommand}" IsEnabled="{Binding CanEdit}" Margin="0,0,8,8" />
+    </WrapPanel>
+
+    <TextBlock Grid.Row="1" Text="{Binding StatusMessage}" Foreground="DarkOrange" />
+
+    <DataGrid Grid.Row="2"
+              ItemsSource="{Binding Items}"
+              SelectedItem="{Binding SelectedItem}"
+              AutoGenerateColumns="False"
+              CanUserSortColumns="True">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Класс" Binding="{Binding Name}" Width="120" />
+        <DataGridTextColumn Header="Учебный год" Binding="{Binding AcademicYear}" Width="140" />
+        <DataGridTextColumn Header="Классный руководитель" Binding="{Binding ClassTeacherName}" Width="*" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <Border Grid.Row="3" Padding="12" BorderBrush="#D0D7DE" BorderThickness="1" CornerRadius="8">
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Название класса" />
+          <TextBox Text="{Binding Editor.Name}" />
+          <TextBlock Text="Учебный год" />
+          <TextBox Text="{Binding Editor.AcademicYear}" Watermark="Например, 2025/2026" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Spacing="6">
+          <TextBlock Text="Классный руководитель" />
+          <ComboBox SelectedItem="{Binding SelectedTeacher}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Name}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+            <ComboBox.ItemsSource>
+              <Binding Path="Teachers" />
+            </ComboBox.ItemsSource>
+          </ComboBox>
+          <Button Content="Сохранить"
+                  HorizontalAlignment="Right"
+                  Command="{Binding SaveCommand}"
+                  IsEnabled="{Binding CanEdit}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

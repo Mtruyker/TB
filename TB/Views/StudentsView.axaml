@@ -1,0 +1,140 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TB.ViewModels"
+             xmlns:models="using:TB.Application"
+             x:Class="TB.Views.StudentsView"
+             x:DataType="vm:StudentsViewModel">
+  <SplitView IsPaneOpen="{Binding IsEditorVisible}"
+             DisplayMode="Overlay"
+             PanePlacement="Right"
+             OpenPaneLength="400">
+    <SplitView.Pane>
+      <Border Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="24">
+          <StackPanel Spacing="8" Margin="0,0,0,24">
+            <TextBlock Text="Редактирование" FontSize="20" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+            <TextBlock Text="Заполните данные учащегося" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+          </StackPanel>
+
+          <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="16">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Фамилия" FontWeight="Medium" FontSize="13"/>
+                <TextBox Text="{Binding Editor.LastName}" Watermark="Введите фамилию"/>
+              </StackPanel>
+              <StackPanel Spacing="6">
+                <TextBlock Text="Имя" FontWeight="Medium" FontSize="13"/>
+                <TextBox Text="{Binding Editor.FirstName}" Watermark="Введите имя"/>
+              </StackPanel>
+              <StackPanel Spacing="6">
+                <TextBlock Text="Отчество" FontWeight="Medium" FontSize="13"/>
+                <TextBox Text="{Binding Editor.MiddleName}" Watermark="Введите отчество"/>
+              </StackPanel>
+              <StackPanel Spacing="6">
+                <TextBlock Text="Дата рождения" FontWeight="Medium" FontSize="13"/>
+                <DatePicker SelectedDate="{Binding Editor.BirthDate, Converter={StaticResource DateOnlyConverter}}" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+              <StackPanel Spacing="6">
+                <TextBlock Text="Класс" FontWeight="Medium" FontSize="13"/>
+                <ComboBox SelectedItem="{Binding SelectedClass}" HorizontalAlignment="Stretch">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                  <ComboBox.ItemsSource>
+                    <Binding Path="Classes" />
+                  </ComboBox.ItemsSource>
+                </ComboBox>
+              </StackPanel>
+              <StackPanel Spacing="6">
+                <TextBlock Text="Информация о родителях" FontWeight="Medium" FontSize="13"/>
+                <TextBox Text="{Binding Editor.ParentInfo}" Watermark="ФИО, контакты"/>
+              </StackPanel>
+              <CheckBox Content="Архивная запись" IsChecked="{Binding IsArchived}" />
+              <StackPanel Spacing="6">
+                <TextBlock Text="Примечание" FontWeight="Medium" FontSize="13"/>
+                <TextBox Text="{Binding Editor.Notes}" AcceptsReturn="True" Height="100" TextWrapping="Wrap" />
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+
+          <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right" Margin="0,24,0,0">
+            <Button Content="Отмена" Command="{Binding CloseEditorCommand}" />
+            <Button Content="Сохранить" Classes="Primary" Command="{Binding SaveCommand}" IsEnabled="{Binding CanEdit}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </SplitView.Pane>
+
+    <Grid RowDefinitions="Auto,*" Margin="0">
+      <!-- Action Bar -->
+      <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,16">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <TextBox Width="300"
+                   Watermark="Поиск по учащимся..."
+                   Text="{Binding SearchText}">
+            <TextBox.InnerRightContent>
+              <Button Command="{Binding RefreshCommand}" Background="Transparent" BorderThickness="0">
+                <PathIcon Data="M11,4A7,7 0 0,1 18,11C18,12.5 17.5,13.85 16.7,14.96L21.7,20L20.3,21.4L15.3,16.4C14.2,17.2 12.8,17.7 11.3,17.7A7,7 0 0,1 4.3,10.7A7,7 0 0,1 11.3,3.7M11,5.7A5,5 0 0,0 6,10.7A5,5 0 0,0 11,15.7A5,5 0 0,0 16,10.7A5,5 0 0,0 11,5.7Z" />
+              </Button>
+            </TextBox.InnerRightContent>
+          </TextBox>
+          <ComboBox Width="180" SelectedItem="{Binding StatusFilter}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Name}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+            <ComboBox.ItemsSource>
+              <Binding Path="StatusOptions" />
+            </ComboBox.ItemsSource>
+          </ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+          <Button Content="Открыть" Command="{Binding OpenCommand}" IsEnabled="{Binding SelectedItem, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <Button Content="Добавить" Command="{Binding CreateCommand}" Classes="Primary" IsEnabled="{Binding CanEdit}" />
+          <Button Content="Удалить" Command="{Binding DeleteCommand}" IsEnabled="{Binding SelectedItem, Converter={x:Static ObjectConverters.IsNotNull}}" Foreground="Red" />
+        </StackPanel>
+      </Grid>
+
+      <!-- Main Content Card -->
+      <Border Grid.Row="1" Classes="Card" Padding="0">
+        <Grid RowDefinitions="*,Auto">
+          <DataGrid ItemsSource="{Binding Items}"
+                    SelectedItem="{Binding SelectedItem}"
+                    AutoGenerateColumns="False"
+                    CanUserSortColumns="True"
+                    IsReadOnly="True">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="2*" />
+              <DataGridTextColumn Header="Класс" Binding="{Binding ClassName}" Width="*" />
+              <DataGridTextColumn Header="Родители" Binding="{Binding ParentInfo}" Width="2*" />
+              <DataGridTemplateColumn Header="Статус" Width="120">
+                <DataTemplate x:DataType="models:StudentModel">
+                  <Border CornerRadius="12" Padding="8,2" HorizontalAlignment="Left" Background="#F3F5F8">
+                     <TextBlock Text="{Binding Status}" FontSize="11" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                  </Border>
+                </DataTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+            <DataGrid.Styles>
+              <Style Selector="DataGridRow">
+                <Setter Property="Background" Value="Transparent"/>
+              </Style>
+              <Style Selector="DataGridRow:pointerover /template/ Rectangle#BackgroundRectangle">
+                <Setter Property="Fill" Value="#0A000000"/>
+              </Style>
+            </DataGrid.Styles>
+          </DataGrid>
+
+          <!-- Status bar at bottom of card -->
+          <Border Grid.Row="1" Padding="12,8" Background="#05000000" CornerRadius="0,0,8,8">
+             <TextBlock Text="{Binding StatusMessage}" Foreground="DarkOrange" FontSize="12"/>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+  </SplitView>
+</UserControl>

@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TB.ViewModels"
+             x:Class="TB.Views.InstructionTypesView"
+             x:DataType="vm:InstructionTypesViewModel">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12" Margin="8">
+    <WrapPanel>
+      <TextBox Width="260" Watermark="Поиск по видам инструктажей" Text="{Binding SearchText}" Margin="0,0,8,8" />
+      <Button Content="Найти" Command="{Binding RefreshCommand}" Margin="0,0,8,8" />
+      <Button Content="Добавить" Command="{Binding CreateCommand}" IsEnabled="{Binding CanEdit}" Margin="0,0,8,8" />
+      <Button Content="Открыть" Command="{Binding OpenCommand}" Margin="0,0,8,8" />
+      <Button Content="Удалить" Command="{Binding DeleteCommand}" IsEnabled="{Binding CanEdit}" Margin="0,0,8,8" />
+    </WrapPanel>
+
+    <TextBlock Grid.Row="1" Text="{Binding StatusMessage}" Foreground="DarkOrange" />
+
+    <DataGrid Grid.Row="2"
+              ItemsSource="{Binding Items}"
+              SelectedItem="{Binding SelectedItem}"
+              AutoGenerateColumns="False"
+              CanUserSortColumns="True">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="2*" />
+        <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="*" />
+        <DataGridTextColumn Header="Периодичность" Binding="{Binding IsPeriodic}" Width="140" />
+        <DataGridTextColumn Header="Срок, дней" Binding="{Binding ValidityPeriodDays}" Width="120" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <Border Grid.Row="3" Padding="12" BorderBrush="#D0D7DE" BorderThickness="1" CornerRadius="8">
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Название" />
+          <TextBox Text="{Binding Editor.Name}" />
+          <TextBlock Text="Категория" />
+          <TextBox Text="{Binding Editor.Category}" />
+          <TextBlock Text="Срок действия (дней)" />
+          <NumericUpDown Minimum="0" Maximum="5000" Value="{Binding Editor.ValidityPeriodDays}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Spacing="6">
+          <CheckBox Content="Периодический инструктаж" IsChecked="{Binding Editor.IsPeriodic}" />
+          <TextBlock Text="Описание" />
+          <TextBox Text="{Binding Editor.Description}" AcceptsReturn="True" Height="100" TextWrapping="Wrap" />
+          <Button Content="Сохранить"
+                  HorizontalAlignment="Right"
+                  Command="{Binding SaveCommand}"
+                  IsEnabled="{Binding CanEdit}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

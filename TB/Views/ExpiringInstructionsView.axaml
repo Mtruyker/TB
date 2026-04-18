@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TB.ViewModels"
+             x:Class="TB.Views.ExpiringInstructionsView"
+             x:DataType="vm:ExpiringInstructionsViewModel">
+  <Grid RowDefinitions="Auto,Auto,*" RowSpacing="12" Margin="8">
+    <WrapPanel>
+      <NumericUpDown Width="140" Minimum="1" Maximum="365" Value="{Binding DaysAhead}" Margin="0,0,8,8" />
+      <Button Content="Обновить" Command="{Binding RefreshCommand}" Margin="0,0,8,8" />
+    </WrapPanel>
+
+    <TextBlock Grid.Row="1" Text="{Binding StatusMessage}" Foreground="DarkOrange" />
+
+    <DataGrid Grid.Row="2"
+              ItemsSource="{Binding Items}"
+              AutoGenerateColumns="False"
+              CanUserSortColumns="True">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Вид" Binding="{Binding InstructionTypeName}" Width="2*" />
+        <DataGridTextColumn Header="Тип" Binding="{Binding TargetType}" Width="120" />
+        <DataGridTextColumn Header="Объект" Binding="{Binding TargetName}" Width="2*" />
+        <DataGridTextColumn Header="Дата" Binding="{Binding InstructionDate}" Width="120" />
+        <DataGridTextColumn Header="Следующий" Binding="{Binding NextInstructionDate}" Width="120" />
+        <DataGridTextColumn Header="Дней осталось" Binding="{Binding DaysLeft}" Width="120" />
+        <DataGridCheckBoxColumn Header="Просрочен" Binding="{Binding IsExpired}" Width="120" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>

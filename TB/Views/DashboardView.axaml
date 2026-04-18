@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TB.ViewModels"
+             x:Class="TB.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+  <Grid RowDefinitions="Auto,*" RowSpacing="24">
+    <TextBlock Text="{Binding StatusMessage}"
+               Foreground="DarkOrange" 
+               IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,*" ColumnSpacing="16">
+      <Border Classes="Card" Background="#F0F7FF">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Сотрудники" FontWeight="Medium" Foreground="{StaticResource SecondaryBrush}" FontSize="14"/>
+          <TextBlock Text="{Binding Stats.EmployeesCount}" FontSize="32" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Column="1" Classes="Card" Background="#F2FAF2">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Учащиеся" FontWeight="Medium" Foreground="#2E7D32" FontSize="14"/>
+          <TextBlock Text="{Binding Stats.StudentsCount}" FontSize="32" FontWeight="Bold" Foreground="#1B5E20"/>
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Column="2" Classes="Card" Background="#FFFBF0">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Инструктажи (мес)" FontWeight="Medium" Foreground="#F57F17" FontSize="14"/>
+          <TextBlock Text="{Binding Stats.InstructionsThisMonth}" FontSize="32" FontWeight="Bold" Foreground="#E65100"/>
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Column="3" Classes="Card" Background="#FFF5F5">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Просроченные" FontWeight="Medium" Foreground="#D32F2F" FontSize="14"/>
+          <TextBlock Text="{Binding Stats.ExpiredInstructions}" FontSize="32" FontWeight="Bold" Foreground="#B71C1C"/>
+        </StackPanel>
+      </Border>
+
+      <Border Grid.Column="4" Classes="Card" Background="#F9F5FF">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Истекают (30д)" FontWeight="Medium" Foreground="#7B1FA2" FontSize="14"/>
+          <TextBlock Text="{Binding Stats.ExpiringInThirtyDays}" FontSize="32" FontWeight="Bold" Foreground="#4A148C"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

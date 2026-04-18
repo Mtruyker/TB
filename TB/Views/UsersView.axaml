@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TB.ViewModels"
+             x:Class="TB.Views.UsersView"
+             x:DataType="vm:UsersViewModel">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12" Margin="8">
+    <WrapPanel>
+      <TextBox Width="260" Watermark="Поиск по пользователям" Text="{Binding SearchText}" Margin="0,0,8,8" />
+      <Button Content="Найти" Command="{Binding RefreshCommand}" Margin="0,0,8,8" />
+      <Button Content="Добавить" Command="{Binding CreateCommand}" IsEnabled="{Binding CanEdit}" Margin="0,0,8,8" />
+      <Button Content="Открыть" Command="{Binding OpenCommand}" Margin="0,0,8,8" />
+      <Button Content="Удалить" Command="{Binding DeleteCommand}" IsEnabled="{Binding CanEdit}" Margin="0,0,8,8" />
+    </WrapPanel>
+
+    <TextBlock Grid.Row="1" Text="{Binding StatusMessage}" Foreground="DarkOrange" />
+
+    <DataGrid Grid.Row="2"
+              ItemsSource="{Binding Items}"
+              SelectedItem="{Binding SelectedItem}"
+              AutoGenerateColumns="False"
+              CanUserSortColumns="True">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="160" />
+        <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="2*" />
+        <DataGridTextColumn Header="Роль" Binding="{Binding RoleName}" Width="*" />
+        <DataGridCheckBoxColumn Header="Активен" Binding="{Binding IsActive}" Width="120" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <Border Grid.Row="3" Padding="12" BorderBrush="#D0D7DE" BorderThickness="1" CornerRadius="8">
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Логин" />
+          <TextBox Text="{Binding Editor.Login}" />
+          <TextBlock Text="Пароль" />
+          <TextBox Text="{Binding Editor.Password}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Spacing="6">
+          <TextBlock Text="ФИО" />
+          <TextBox Text="{Binding Editor.FullName}" />
+          <TextBlock Text="Роль" />
+          <ComboBox SelectedItem="{Binding SelectedRole}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Name}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+            <ComboBox.ItemsSource>
+              <Binding Path="Roles" />
+            </ComboBox.ItemsSource>
+          </ComboBox>
+          <CheckBox Content="Пользователь активен" IsChecked="{Binding Editor.IsActive}" />
+          <Button Content="Сохранить"
+                  HorizontalAlignment="Right"
+                  Command="{Binding SaveCommand}"
+                  IsEnabled="{Binding CanEdit}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

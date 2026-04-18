@@ -1,0 +1,191 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TB.ViewModels"
+             xmlns:models="using:TB.Application"
+             xmlns:domain="using:TB.Domain"
+             x:Class="TB.Views.InstructionsView"
+             x:DataType="vm:InstructionsViewModel">
+  <SplitView IsPaneOpen="{Binding IsEditorVisible}"
+             DisplayMode="Overlay"
+             PanePlacement="Right"
+             OpenPaneLength="450">
+    <SplitView.Pane>
+      <Border Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="24">
+          <StackPanel Spacing="8" Margin="0,0,0,24">
+            <TextBlock Text="Запись инструктажа" FontSize="20" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+            <TextBlock Text="Введите сведения о проведенном инструктаже" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+          </StackPanel>
+
+          <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="16">
+              <StackPanel Spacing="6">
+                <TextBlock Text="Вид инструктажа" FontWeight="Medium" FontSize="13"/>
+                <ComboBox SelectedItem="{Binding SelectedInstructionType}" HorizontalAlignment="Stretch">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                  <ComboBox.ItemsSource>
+                    <Binding Path="InstructionTypes" />
+                  </ComboBox.ItemsSource>
+                </ComboBox>
+              </StackPanel>
+
+              <StackPanel Spacing="6">
+                <TextBlock Text="Тип объекта" FontWeight="Medium" FontSize="13"/>
+                <ComboBox SelectedItem="{Binding SelectedEditorTargetType}" HorizontalAlignment="Stretch">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                  <ComboBox.ItemsSource>
+                    <Binding Path="EditorTargetOptions" />
+                  </ComboBox.ItemsSource>
+                </ComboBox>
+              </StackPanel>
+
+              <!-- Target selection based on type -->
+              <StackPanel Spacing="6" IsVisible="{Binding Editor.TargetType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static domain:InstructionTargetType.Employee}}">
+                <TextBlock Text="Сотрудник" FontWeight="Medium" FontSize="13"/>
+                <ComboBox SelectedItem="{Binding SelectedEmployee}" HorizontalAlignment="Stretch">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                  <ComboBox.ItemsSource>
+                    <Binding Path="Employees" />
+                  </ComboBox.ItemsSource>
+                </ComboBox>
+              </StackPanel>
+
+              <StackPanel Spacing="6" IsVisible="{Binding Editor.TargetType, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static domain:InstructionTargetType.Student}}">
+                <TextBlock Text="Учащийся" FontWeight="Medium" FontSize="13"/>
+                <ComboBox SelectedItem="{Binding SelectedStudent}" HorizontalAlignment="Stretch">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                  <ComboBox.ItemsSource>
+                    <Binding Path="Students" />
+                  </ComboBox.ItemsSource>
+                </ComboBox>
+              </StackPanel>
+
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <StackPanel Spacing="6">
+                  <TextBlock Text="Дата инструктажа" FontWeight="Medium" FontSize="13"/>
+                  <DatePicker SelectedDate="{Binding Editor.InstructionDate, Converter={StaticResource DateOnlyConverter}}" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+                <StackPanel Spacing="6">
+                  <TextBlock Text="Следующая дата" FontWeight="Medium" FontSize="13"/>
+                  <DatePicker SelectedDate="{Binding Editor.NextInstructionDate, Converter={StaticResource DateOnlyConverter}}" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+              </Grid>
+
+              <StackPanel Spacing="6">
+                <TextBlock Text="Инструктор" FontWeight="Medium" FontSize="13"/>
+                <ComboBox SelectedItem="{Binding SelectedInstructor}" HorizontalAlignment="Stretch">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                  <ComboBox.ItemsSource>
+                    <Binding Path="Employees" />
+                  </ComboBox.ItemsSource>
+                </ComboBox>
+              </StackPanel>
+
+              <StackPanel Spacing="6">
+                <TextBlock Text="Основание / Документ" FontWeight="Medium" FontSize="13"/>
+                <TextBox Text="{Binding Editor.Reason}" Watermark="Приказ, распоряжение..."/>
+                <TextBox Text="{Binding Editor.DocumentNumber}" Watermark="Номер документа" Margin="0,4,0,0"/>
+              </StackPanel>
+
+              <StackPanel Spacing="6">
+                <TextBlock Text="Место проведения" FontWeight="Medium" FontSize="13"/>
+                <TextBox Text="{Binding Editor.Location}" Watermark="Кабинет, спортзал..."/>
+              </StackPanel>
+
+              <StackPanel Spacing="6">
+                <TextBlock Text="Примечание" FontWeight="Medium" FontSize="13"/>
+                <TextBox Text="{Binding Editor.Notes}" AcceptsReturn="True" Height="80" TextWrapping="Wrap" />
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+
+          <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right" Margin="0,24,0,0">
+            <Button Content="Отмена" Command="{Binding CloseEditorCommand}" />
+            <Button Content="Сохранить" Classes="Primary" Command="{Binding SaveCommand}" IsEnabled="{Binding CanEdit}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </SplitView.Pane>
+
+    <Grid RowDefinitions="Auto,*" Margin="0">
+      <!-- Action Bar -->
+      <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,16">
+        <WrapPanel Orientation="Horizontal" Grid.Column="0">
+          <TextBox Width="200"
+                   Watermark="Поиск..."
+                   Text="{Binding SearchText}"
+                   Margin="0,0,8,8">
+             <TextBox.InnerRightContent>
+               <Button Command="{Binding RefreshCommand}" Background="Transparent" BorderThickness="0">
+                 <PathIcon Data="M11,4A7,7 0 0,1 18,11C18,12.5 17.5,13.85 16.7,14.96L21.7,20L20.3,21.4L15.3,16.4C14.2,17.2 12.8,17.7 11.3,17.7A7,7 0 0,1 4.3,10.7A7,7 0 0,1 11.3,3.7M11,5.7A5,5 0 0,0 6,10.7A5,5 0 0,0 11,15.7A5,5 0 0,0 16,10.7A5,5 0 0,0 11,5.7Z" />
+               </Button>
+             </TextBox.InnerRightContent>
+          </TextBox>
+          <ComboBox Width="140" SelectedItem="{Binding TargetFilter}" Margin="0,0,8,8">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Name}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+            <ComboBox.ItemsSource>
+              <Binding Path="TargetOptions" />
+            </ComboBox.ItemsSource>
+          </ComboBox>
+          <DatePicker SelectedDate="{Binding DateFrom, Converter={StaticResource DateOnlyConverter}}" Width="150" Margin="0,0,8,8" />
+          <DatePicker SelectedDate="{Binding DateTo, Converter={StaticResource DateOnlyConverter}}" Width="150" Margin="0,0,8,8" />
+        </WrapPanel>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+          <Button Content="Открыть" Command="{Binding OpenCommand}" IsEnabled="{Binding SelectedItem, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <Button Content="Добавить" Command="{Binding CreateCommand}" Classes="Primary" IsEnabled="{Binding CanEdit}" />
+          <Button Content="Удалить" Command="{Binding DeleteCommand}" IsEnabled="{Binding SelectedItem, Converter={x:Static ObjectConverters.IsNotNull}}" Foreground="Red" />
+        </StackPanel>
+      </Grid>
+
+      <!-- Main Content Card -->
+      <Border Grid.Row="1" Classes="Card" Padding="0">
+        <Grid RowDefinitions="*,Auto">
+          <DataGrid ItemsSource="{Binding Items}"
+                    SelectedItem="{Binding SelectedItem}"
+                    AutoGenerateColumns="False"
+                    CanUserSortColumns="True"
+                    IsReadOnly="True">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Дата" Binding="{Binding InstructionDate}" Width="110" />
+              <DataGridTextColumn Header="Вид" Binding="{Binding InstructionTypeName}" Width="1.5*" />
+              <DataGridTextColumn Header="Тип" Binding="{Binding TargetType}" Width="100" />
+              <DataGridTextColumn Header="Объект" Binding="{Binding TargetName}" Width="1.5*" />
+              <DataGridTextColumn Header="Инструктор" Binding="{Binding InstructorName}" Width="1.5*" />
+              <DataGridTextColumn Header="Следующий" Binding="{Binding NextInstructionDate}" Width="110" />
+            </DataGrid.Columns>
+          </DataGrid>
+
+          <!-- Status bar at bottom of card -->
+          <Border Grid.Row="1" Padding="12,8" Background="#05000000" CornerRadius="0,0,8,8">
+             <TextBlock Text="{Binding StatusMessage}" Foreground="DarkOrange" FontSize="12"/>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+  </SplitView>
+</UserControl>

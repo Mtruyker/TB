@@ -1,0 +1,15 @@
+G:\RiderProjects\TB\TB\src\TB.Application\obj\Debug\net8.0\TB.Application.csproj.AssemblyReference.cache
+G:\RiderProjects\TB\TB\src\TB.Application\obj\Debug\net8.0\TB.Application.GeneratedMSBuildEditorConfig.editorconfig
+G:\RiderProjects\TB\TB\src\TB.Application\obj\Debug\net8.0\TB.Application.AssemblyInfoInputs.cache
+G:\RiderProjects\TB\TB\src\TB.Application\obj\Debug\net8.0\TB.Application.AssemblyInfo.cs
+G:\RiderProjects\TB\TB\src\TB.Application\obj\Debug\net8.0\TB.Application.csproj.CoreCompileInputs.cache
+G:\RiderProjects\TB\TB\src\TB.Application\bin\Debug\net8.0\TB.Application.deps.json
+G:\RiderProjects\TB\TB\src\TB.Application\bin\Debug\net8.0\TB.Application.dll
+G:\RiderProjects\TB\TB\src\TB.Application\bin\Debug\net8.0\TB.Application.pdb
+G:\RiderProjects\TB\TB\src\TB.Application\bin\Debug\net8.0\TB.Domain.dll
+G:\RiderProjects\TB\TB\src\TB.Application\bin\Debug\net8.0\TB.Domain.pdb
+G:\RiderProjects\TB\TB\src\TB.Application\obj\Debug\net8.0\TB.Appli.44E814A3.Up2Date
+G:\RiderProjects\TB\TB\src\TB.Application\obj\Debug\net8.0\TB.Application.dll
+G:\RiderProjects\TB\TB\src\TB.Application\obj\Debug\net8.0\refint\TB.Application.dll
+G:\RiderProjects\TB\TB\src\TB.Application\obj\Debug\net8.0\TB.Application.pdb
+G:\RiderProjects\TB\TB\src\TB.Application\obj\Debug\net8.0\ref\TB.Application.dll

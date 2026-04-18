@@ -1,0 +1,102 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Design.PreviewWith>
+    <Border Padding="20">
+      <StackPanel Spacing="10">
+        <Border Classes="Card" Width="200" Height="100">
+          <TextBlock Text="Card Content" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </Border>
+        <Button Classes="Primary" Content="Primary Button"/>
+        <Button Content="Secondary Button"/>
+      </StackPanel>
+    </Border>
+  </Design.PreviewWith>
+
+  <Styles.Resources>
+    <Color x:Key="PrimaryColor">#14304A</Color>
+    <Color x:Key="SecondaryColor">#2A5A82</Color>
+    <Color x:Key="AccentColor">#0078D4</Color>
+    <Color x:Key="BackgroundColor">#F3F5F8</Color>
+    <Color x:Key="CardBackground">#FFFFFF</Color>
+    <Color x:Key="BorderColor">#E0E5E9</Color>
+    <Color x:Key="TextPrimary">#1A1C1E</Color>
+    <Color x:Key="TextSecondary">#5E666D</Color>
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource SecondaryColor}"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="CardBrush" Color="{StaticResource CardBackground}"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimary}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondary}"/>
+    <SolidColorBrush x:Key="DataGridAlternatingRowBackgroundBrush" Color="#05000000"/>
+  </Styles.Resources>
+
+  <!-- Card Style -->
+  <Style Selector="Border.Card">
+    <Setter Property="Background" Value="{StaticResource CardBrush}"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BoxShadow" Value="0 2 4 0 #10000000"/>
+    <Setter Property="Padding" Value="16"/>
+  </Style>
+
+  <!-- Navigation Item Style -->
+  <Style Selector="ListBoxItem.NavItem">
+    <Setter Property="Padding" Value="12,8"/>
+    <Setter Property="Margin" Value="4,2"/>
+    <Setter Property="CornerRadius" Value="6"/>
+  </Style>
+  <Style Selector="ListBoxItem.NavItem:selected /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource SecondaryBrush}"/>
+    <Setter Property="Foreground" Value="White"/>
+  </Style>
+
+  <!-- Page Header Style -->
+  <Style Selector="TextBlock.PageHeader">
+    <Setter Property="FontSize" Value="24"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+    <Setter Property="Margin" Value="0,0,0,16"/>
+  </Style>
+
+  <!-- Primary Button Style -->
+  <Style Selector="Button.Primary">
+    <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="Padding" Value="16,8"/>
+    <Setter Property="CornerRadius" Value="4"/>
+  </Style>
+  <Style Selector="Button.Primary:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#106EBE"/>
+    <Setter Property="Foreground" Value="White"/>
+  </Style>
+
+  <!-- DataGrid Style -->
+  <Style Selector="DataGrid">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="GridLinesVisibility" Value="None"/>
+    <Setter Property="RowBackground" Value="Transparent"/>
+    <!-- <Setter Property="AlternatingRowBackground" Value="{StaticResource DataGridAlternatingRowBackgroundBrush}"/> -->
+  </Style>
+  <Style Selector="DataGridColumnHeader">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Padding" Value="12,8"/>
+    <Setter Property="SeparatorBrush" Value="Transparent"/>
+  </Style>
+  <Style Selector="DataGridCell">
+    <Setter Property="Padding" Value="12,8"/>
+  </Style>
+
+  <!-- TextBox Style -->
+  <Style Selector="TextBox">
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="Padding" Value="10,8"/>
+    <Setter Property="MinHeight" Value="36"/>
+  </Style>
+</Styles>

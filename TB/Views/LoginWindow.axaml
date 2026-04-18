@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TB.ViewModels"
+        x:Class="TB.Views.LoginWindow"
+        x:DataType="vm:LoginWindowViewModel"
+        Width="460"
+        Height="320"
+        CanResize="False"
+        Title="Авторизация">
+  <Border Padding="28">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="12">
+      <TextBlock Text="АИС учета инструктажей по технике безопасности"
+                 FontSize="20"
+                 FontWeight="Bold"
+                 TextWrapping="Wrap" />
+
+      <TextBlock Grid.Row="1"
+                 Text="Вход в систему"
+                 FontSize="16" />
+
+      <StackPanel Grid.Row="2" Spacing="6">
+        <TextBlock Text="Логин" />
+        <TextBox Text="{Binding Login}" Watermark="Введите логин" />
+      </StackPanel>
+
+      <StackPanel Grid.Row="3" Spacing="6">
+        <TextBlock Text="Пароль" />
+        <TextBox Text="{Binding Password}" Watermark="Введите пароль" />
+      </StackPanel>
+
+      <TextBlock Grid.Row="4"
+                 Text="{Binding ErrorMessage}"
+                 Foreground="Tomato"
+                 TextWrapping="Wrap" />
+
+      <Button Grid.Row="5"
+              Content="Войти"
+              HorizontalAlignment="Stretch"
+              Command="{Binding LoginCommand}" />
+    </Grid>
+  </Border>
+</Window>

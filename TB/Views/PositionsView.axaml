@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TB.ViewModels"
+             x:Class="TB.Views.PositionsView"
+             x:DataType="vm:PositionsViewModel">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12" Margin="8">
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <TextBox Width="260" Watermark="Поиск" Text="{Binding SearchText}" />
+      <Button Content="Найти" Command="{Binding RefreshCommand}" />
+      <Button Content="Добавить" Command="{Binding CreateCommand}" IsEnabled="{Binding CanEdit}" />
+      <Button Content="Открыть" Command="{Binding OpenCommand}" />
+      <Button Content="Удалить" Command="{Binding DeleteCommand}" IsEnabled="{Binding CanEdit}" />
+    </StackPanel>
+
+    <TextBlock Grid.Row="1" Text="{Binding StatusMessage}" Foreground="DarkOrange" />
+
+    <DataGrid Grid.Row="2"
+              ItemsSource="{Binding Items}"
+              SelectedItem="{Binding SelectedItem}"
+              AutoGenerateColumns="False"
+              CanUserSortColumns="True">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80" />
+        <DataGridTextColumn Header="Название должности" Binding="{Binding Name}" Width="*" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <Border Grid.Row="3" Padding="12" BorderBrush="#D0D7DE" BorderThickness="1" CornerRadius="8">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Редактирование должности" FontWeight="Bold" />
+          <TextBlock Text="Наименование" />
+          <TextBox Text="{Binding Editor.Name}" />
+        </StackPanel>
+        <Button Grid.Column="1"
+                Content="Сохранить"
+                VerticalAlignment="Bottom"
+                Command="{Binding SaveCommand}"
+                IsEnabled="{Binding CanEdit}" />
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

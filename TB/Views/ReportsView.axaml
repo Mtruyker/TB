@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TB.ViewModels"
+             x:Class="TB.Views.ReportsView"
+             x:DataType="vm:ReportsViewModel">
+  <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12" Margin="8">
+    <WrapPanel>
+      <ComboBox Width="320" SelectedItem="{Binding SelectedReportType}" Margin="0,0,8,8">
+        <ComboBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding Name}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+        <ComboBox.ItemsSource>
+          <Binding Path="ReportTypes" />
+        </ComboBox.ItemsSource>
+      </ComboBox>
+      <DatePicker SelectedDate="{Binding DateFrom, Converter={StaticResource DateOnlyConverter}}" Margin="0,0,8,8" />
+      <DatePicker SelectedDate="{Binding DateTo, Converter={StaticResource DateOnlyConverter}}" Margin="0,0,8,8" />
+      <Button Content="Сформировать" Command="{Binding BuildReportCommand}" Margin="0,0,8,8" />
+      <Button Content="Excel" Command="{Binding ExportExcelCommand}" Margin="0,0,8,8" />
+      <Button Content="PDF" Command="{Binding ExportPdfCommand}" Margin="0,0,8,8" />
+    </WrapPanel>
+
+    <WrapPanel Grid.Row="1">
+      <ComboBox Width="240" SelectedItem="{Binding SelectedClass}" Margin="0,0,8,8">
+        <ComboBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding Name}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+        <ComboBox.ItemsSource>
+          <Binding Path="Classes" />
+        </ComboBox.ItemsSource>
+      </ComboBox>
+      <ComboBox Width="280" SelectedItem="{Binding SelectedEmployee}" Margin="0,0,8,8">
+        <ComboBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding Name}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+        <ComboBox.ItemsSource>
+          <Binding Path="Employees" />
+        </ComboBox.ItemsSource>
+      </ComboBox>
+    </WrapPanel>
+
+    <StackPanel Grid.Row="2" Spacing="4">
+      <TextBlock Text="{Binding CurrentReport.Title}" FontSize="18" FontWeight="Bold" />
+      <TextBlock Text="{Binding StatusMessage}" Foreground="DarkOrange" />
+    </StackPanel>
+
+    <DataGrid Grid.Row="3"
+              ItemsSource="{Binding Rows}"
+              AutoGenerateColumns="False"
+              CanUserSortColumns="True">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Колонка 1" Binding="{Binding Column1}" Width="*" />
+        <DataGridTextColumn Header="Колонка 2" Binding="{Binding Column2}" Width="*" />
+        <DataGridTextColumn Header="Колонка 3" Binding="{Binding Column3}" Width="*" />
+        <DataGridTextColumn Header="Колонка 4" Binding="{Binding Column4}" Width="*" />
+        <DataGridTextColumn Header="Колонка 5" Binding="{Binding Column5}" Width="*" />
+        <DataGridTextColumn Header="Колонка 6" Binding="{Binding Column6}" Width="*" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </Grid>
+</UserControl>
